@@ -43,4 +43,31 @@ router.get('/users', async (req, res) => {
     }
 });
 
+router.delete('/users/:id', async (req, res) => {
+    try {
+        const userId = parseInt(req.params.id);
+        
+        if (userId === req.session.userId) {
+            return res.status(400).json({ error: 'Вы не можете удалить свой собственный аккаунт' });
+        }
+
+        const user = await User.findByPk(userId);
+        if (!user) {
+            return res.status(404).json({ error: 'Пользователь не найден' });
+        }
+
+        // Каскадное удаление: сначала ответы, потом вопросы, потом пользователь
+        // Ответы удалятся автоматически из-за CASCADE в БД
+        // Вопросы удалятся автоматически из-за CASCADE в БД
+        await user.destroy();
+
+        res.json({ 
+            message: `Пользователь ${user.username} успешно удален. Все его вопросы и ответы также удалены.` 
+        });
+    } catch (error) {
+        console.error('Error deleting user:', error);
+        res.status(500).json({ error: 'Не удалось удалить пользователя' });
+    }
+});
+
 export default router;

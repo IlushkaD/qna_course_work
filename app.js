@@ -3,11 +3,9 @@ import session from 'express-session';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-// Инициализация Express
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Конфигурация
 app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -18,10 +16,8 @@ app.use(session({
   cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 }
 }));
 
-// Serve static HTML files
 app.use(express.static(path.join(__dirname, 'public')));
 
-// API Routes
 import authRoutes from './routes/authRoutes.js';
 import questionRoutes from './routes/questionRoutes.js';
 import answerRoutes from './routes/answerRoutes.js';
@@ -32,12 +28,10 @@ app.use('/api/questions', questionRoutes);
 app.use('/api/answers', answerRoutes);
 app.use('/api/admin', adminRoutes);
 
-// Serve main page
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Serve other pages
 app.get('/login', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'auth', 'login.html'));
 });
@@ -58,7 +52,6 @@ app.get('/questions/:id', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'questions', 'detail.html'));
 });
 
-// Маршрут админки с логированием
 app.get('/admin/users', (req, res) => {
   console.log('🛣️  Запрос к админ-панели');
   const filePath = path.join(__dirname, 'public', 'admin', 'users.html');
@@ -74,12 +67,10 @@ app.get('/admin/users', (req, res) => {
   });
 });
 
-// Обработка 404 для API
 app.use('/api/*', (req, res) => {
   res.status(404).json({ error: 'API endpoint not found' });
 });
 
-// Обработка 404 для страниц
 app.get('*', (req, res) => {
   res.status(404).send(`
     <html>
@@ -92,14 +83,12 @@ app.get('*', (req, res) => {
   `);
 });
 
-// Обработка ошибок
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ error: 'Something went wrong!' });
+  res.status(500).json({ error: 'Что-то пошло не так...' });
 });
 
-// Запуск сервера
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(`Сервер запущен: http://localhost:${PORT}`);
 });

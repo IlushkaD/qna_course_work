@@ -80,6 +80,7 @@ class AdminManager {
                         <th>Вопросы</th>
                         <th>Ответы</th>
                         <th>Дата регистрации</th>
+                        <th>Действия</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -94,11 +95,78 @@ class AdminManager {
                             <td>${user.questionCount}</td>
                             <td>${user.answerCount}</td>
                             <td>${new Date(user.createdAt).toLocaleDateString('ru-RU')}</td>
+                            <td>
+                                ${this.renderUserActions(user)}
+                            </td>
                         </tr>
                     `).join('')}
                 </tbody>
             </table>
         `;
+    }
+
+    renderUserActions(user) {
+        if (user.id === auth.currentUser.id) {
+            return '<span class="text-muted">Это вы</span>';
+        }
+
+        return `
+            <button onclick="admin.deleteUser(${user.id}, '${this.escapeHtml(user.username)}')" 
+                    class="btn btn-danger btn-small"
+                    title="Удалить пользователя и весь его контент">
+                УДАЛИТЬ (ВСЕ ДАННЫЕ)
+            </button>
+        `;
+    }
+
+    async deleteUser(userId, username) {
+        const confirmation = confirm(
+            `ВНИМАНИЕ! Вы уверены, что хотите удалить пользователя "${username}"?\n\n` +
+            `Это действие:\n` +
+            `• Безвозвратно удалит аккаунт пользователя\n` +
+            `• Удалит ВСЕ вопросы пользователя\n` +
+            `• Удалит ВСЕ ответы пользователя\n\n` +
+            `Действие нельзя отменить!`
+        );
+
+        if (!confirmation) {
+            return;
+        }
+
+        try {
+            console.log(`🗑️  Удаление пользователя ${userId}...`);
+            const response = await fetch(`/api/admin/users/${userId}`, {
+                method: 'DELETE'
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                console.log('✅ Пользователь удален');
+                this.showMessage(data.message, 'success');
+                await this.loadUsers();
+            } else {
+                console.log('❌ Ошибка удаления пользователя:', data.error);
+                this.showMessage(data.error, 'error');
+            }
+        } catch (error) {
+            console.error('💥 Ошибка соединения:', error);
+            this.showMessage('Ошибка соединения', 'error');
+        }
+    }
+
+    showMessage(message, type) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `alert alert-${type}`;
+        messageDiv.textContent = message;
+        messageDiv.style.margin = '1rem 0';
+        
+        const container = document.querySelector('.container');
+        container.insertBefore(messageDiv, container.firstChild);
+        
+        setTimeout(() => {
+            messageDiv.remove();
+        }, 5000);
     }
 
     showError(message) {

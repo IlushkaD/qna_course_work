@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопрос - Q&A Network</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <a href="/">Q&A Network</a>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <!-- Будет заполнено JavaScript -->
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Заголовок вопроса -->
+            <div class="question-detail" id="questionDetail">
+                <!-- Вопрос будет загружен через JavaScript -->
+            </div>
+
+            <!-- Ответы -->
+            <div class="answers-section" id="answersSection">
+                <!-- Ответы будут загружены через JavaScript -->
+            </div>
+
+            <!-- Форма ответа -->
+            <div class="answer-form-section" id="answerFormSection" style="display: none;">
+                <h3>Ваш ответ</h3>
+                <form id="answerForm" class="answer-form">
+                    <input type="hidden" id="questionId" name="questionId">
+                    <div class="form-group">
+                        <textarea id="answerBody" name="body" placeholder="Введите ваш ответ..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить ответ</button>
+                </form>
+            </div>
+
+            <div id="loadingMessage">Загрузка вопроса...</div>
+            <div id="errorMessage" class="alert alert-error" style="display: none;"></div>
+            <div id="message" class="alert" style="display: none;"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Q&A Network. Курсовой проект.</p>
+        </div>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/question-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задать вопрос - Q&A Network</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <a href="/">Q&A Network</a>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <!-- Будет заполнено JavaScript -->
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="form-container">
+                <h1>Задать вопрос</h1>
+                
+                <form id="createQuestionForm" class="question-form">
+                    <div class="form-group">
+                        <label for="title">Заголовок вопроса:</label>
+                        <input type="text" id="title" name="title" placeholder="Введите краткий заголовок вопроса" required>
+                        <small>Будьте конкретны и представьте проблему ясно</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="body">Подробное описание:</label>
+                        <textarea id="body" name="body" placeholder="Опишите ваш вопрос подробно..." required></textarea>
+                        <small>Опишите все детали, которые помогут понять вашу проблему</small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Задать вопрос</button>
+                        <a href="/questions" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+                
+                <div id="message" class="alert" style="display: none;"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Q&A Network. Курсовой проект.</p>
+        </div>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/questions.js"></script>
+</body>
+</html>
